@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an ordered pair $s=(b,c)$ of initial layers on the full integer line",
+      "id": "two-layer-integer-state",
+      "lean_fragment": "let C := (ℤ → Bool) × (ℤ → Bool)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rule 115 is $r(L,C,R)=\\neg C\\lor (L\\land\\neg R)$. One simultaneous step is $T(b,c)=(c,d)$, where for every $i\\in\\mathbb{Z}$, $d(i)=b(i)\\oplus r(c(i-1),c(i),c(i+1))$. Here $\\oplus$ is addition modulo $2$.",
+      "id": "rule-115-update",
+      "lean_fragment": "let step : C → C := fun s =>\n  (s.2, fun i => Bool.xor (s.1 i) (!(s.2 i) || (s.2 (i - 1) && !(s.2 (i + 1)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\{i\\in\\mathbb{Z}: b(i)=1\\text{ or }c(i)=1\\}$ is finite.",
+      "id": "finite-initial-support",
+      "lean_fragment": "Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an ordered pair $s=(b,c)$ of initial layers on the full integer line with finite union of supports such that $T^{18}(s)=s$ and $T^q(s)\\ne s$ for every $q\\in\\mathbb{N}$ with $0<q<18$? Here $T$ is the two-layer update below and equality refers to both layers at every site.",
+      "id": "least-positive-return-eighteen",
+      "lean_fragment": "realizesLeastPeriod 18",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6bab01834b90f13023a7b9ca35d44d72d6f61663",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether a finitely supported initial pair on the integer line has least positive joint return time 18 under reversible second-order Rule 115.",
+      "credit": "Enrico Formenti and Supreeti Kamilya identify the gap in arXiv:2606.13159v1, §7, printed page 102. The proceedings DOI is 10.4204/EPTCS.445.12. The author byline spells Kamilya. TrureTuring establishes the nine-to-three return theorem. Zijian Zeng’s abstract addresses the odd-parameter formula in Conjecture 2.",
+      "motivation": "The authors’ period list in §7 leaves period 18 unresolved for finite initial pairs. Their least-common-multiple construction uses periods already realized by finite configurations.",
+      "statement": "Does there exist an ordered pair $s=(b,c)$ of initial layers on the full integer line with finite union of supports such that $T^{18}(s)=s$ and $T^q(s)\\ne s$ for every $q\\in\\mathbb{N}$ with $0<q<18$? Here $T$ is the two-layer update below and equality refers to both layers at every site.",
+      "title": "Does reversible elementary second-order cellular automaton 115 have a finite initial state of least period 18?"
+    },
+    "zh": {
+      "contribution": "判定整条整数直线上，是否存在支集并有限的初始两层，在可逆二阶规则 115 下的最小正共同回返时间恰为 18。",
+      "credit": "Enrico Formenti 与 Supreeti Kamilya 在 arXiv:2606.13159v1 §7 印刷第 102 页指出此缺口。论文 DOI 为 10.4204/EPTCS.445.12，正文署名拼作 Kamilya。TrureTuring 给出九步回返蕴含三步回返的定理。Zijian Zeng 的可读摘要给出猜想 2 所指定字族的奇指标公式。",
+      "motivation": "作者在 §7 指出有限初态的周期 18 缺口。论文的最小公倍数合并构造以有限配置已经实现的周期为输入。",
+      "statement": "在整条整数直线上，是否存在支集并有限的有序初始两层 $s=(b,c)$，使 $T^{18}(s)=s$，且对每个满足 $0<q<18$ 的 $q\\in\\mathbb{N}$ 都有 $T^q(s)\\ne s$？其中 $T$ 是下述两层更新，等式要求两层在每个格点均与初态相同。",
+      "title": "可逆初等二阶元胞自动机 115 是否存在最小周期为 18 的有限初态？"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120353-495F-FormentiKamilyaRESOCA115LeastPeriod18",
+  "review_scope": {
+    "boundary_cases": "Zero initial support is allowed. Finiteness is tested initially. Step zero is excluded when checking smaller positive returns.",
+    "correspondence": {
+      "conclusion": "At least one such pair has least positive return time 18 as a full ordered pair.",
+      "correspondence": "The frozen declaration expresses the exact existential statement using function iteration and a universal exclusion of each smaller positive return.",
+      "definitions": "Equation (1) and Table 1 give the Boolean update on the ordered past and current layers indexed by all integers.",
+      "hypotheses": "Both initial layers have finite support, equivalently their initial union of supports is finite.",
+      "reviewer": "site-review-CUW-caUM6pvKVstPZhBaIUFQPo4AWT5jL6GFC7bpU0U",
+      "scope": "The specific period mentioned in §7 has its own target. The two §3 disproofs use period 9. The twin, density and alternating-word questions have distinct quantifiers or state families.",
+      "source_statement": "The finite-state period-18 gap in §7 of arXiv:2606.13159v1, using the definition of realized periods in §3."
+    },
+    "dependencies": "Lean 4.35.0 and fixed Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The frozen target and the fixed upstream Rule 115 modules compiled independently.",
+    "domains": "Both layers are ℤ → Bool, the initial state occupies their ordered product, and the return times are natural numbers.",
+    "nonvacuity": "The zero pair has exact period 3 and therefore returns at step 18. The target’s minimality condition excludes that return.",
+    "preparer": "site-publication-6bab01834b90f13023a7b9ca35d44d72d6f61663",
+    "reviewer": "site-review-CUW-caUM6pvKVstPZhBaIUFQPo4AWT5jL6GFC7bpU0U",
+    "source_sha256": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279",
+    "target_digest": "3bbeefaa16f6be7bb8bc0676f7bd7526c73b8bf5332e0934583c960b235dcf32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Enrico Formenti",
+      "Supreeti Kamilya"
+    ],
+    "locator": "arXiv:2606.13159v1, §7, “Conclusions and perspectives”, printed p. 102 (PDF p. 8), paragraph beginning “This observation prevents the use of the merge construction to fill the gap at period 18.” Definitions in §2.1, equation (1), Table 1 and §3.",
+    "path": "README.md",
+    "prior_credit": "Formenti and Kamilya prove finite-initial-state periodicity and divisibility of least periods by three (Theorem 1 and Lemma 1), and give least-common-multiple closure (Propositions 1 and 3). The TrureTuring theorem returns_three_of_returns_nine shows that every nine-step return of a finite initial pair is a three-step return. Zijian Zeng’s abstract gives the odd-parameter period formula for the family in Conjecture 2. The existence of a least-period-18 finite initial pair is the separate question posed in §7.",
+    "revision": "6bab01834b90f13023a7b9ca35d44d72d6f61663",
+    "sha256": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279"
+  },
+  "source_digest": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279",
+  "sources": {
+    "README.md": {
+      "sha256": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet C := (ℤ → Bool) × (ℤ → Bool)\nlet step : C → C := fun s =>\n  (s.2, fun i => Bool.xor (s.1 i) (!(s.2 i) || (s.2 (i - 1) && !(s.2 (i + 1)))))\nlet realizesLeastPeriod : ℕ → Prop := fun p =>\n  0 < p ∧ ∃ s : C,\n    Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true} ∧\n    step^[p] s = s ∧ ∀ q : ℕ, 0 < q → q < p → step^[q] s ≠ s\nrealizesLeastPeriod 18\n)\n",
+    "state": "preparing",
+    "target_digest": "3bbeefaa16f6be7bb8bc0676f7bd7526c73b8bf5332e0934583c960b235dcf32"
+  },
+  "target_id": "proposition"
+}

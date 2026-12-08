@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite support permits the all-zero pair, as in §2.1 and the proof of Theorem 1.",
+      "clause": "two-layer-integer-state",
+      "conclusion": "The target uses full pair equality on the full integer line.",
+      "definitions": "The first layer is past, the second is current. Bool encodes the states 0 and 1.",
+      "dependencies": "Lean integers, Boolean functions and product equality.",
+      "hypotheses": "Initial nonzero sites of both layers lie in a finite set, as required by the separate support conjunct.",
+      "nonvacuity": "The two constant-false layers are a valid finite initial pair.",
+      "quantifiers": "The state is an ordered pair of functions on every integer site. Existence ranges over all such pairs.",
+      "scope_and_credit": "The lattice and configuration definitions are those of Enrico Formenti and Supreeti Kamilya, arXiv:2606.13159v1, §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On neighborhood 000, the local rule returns 1. Thus the pair of zero layers advances to (0,1).",
+      "clause": "rule-115-update",
+      "conclusion": "One step copies the old current layer to past and computes the new current layer using Equation (1) and all eight entries of Table 1.",
+      "definitions": "The current neighborhood is ordered left, center, right at i−1, i, i+1. The local expression is ¬C ∨ (L ∧ ¬R) and the old past bit is added modulo two.",
+      "dependencies": "Bool.xor, Boolean negation, conjunction and disjunction, and integer shifts by one.",
+      "hypotheses": "The map acts on full configurations, including intermediate layers with a spatially uniform nonzero tail.",
+      "nonvacuity": "All eight possible neighborhoods occur in initial layers with finite support and were checked by case splitting in Lean.",
+      "quantifiers": "The simultaneous update defines the bit at every i in ℤ.",
+      "scope_and_credit": "Equation (1) and Table 1 are the update in the authors’ paper. The fixed upstream step is definitionally the same.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty support and a support confined to either one of the two layers are allowed.",
+      "clause": "finite-initial-support",
+      "conclusion": "The finite domain condition matches the initial pairs in §2.1 and the realized periods in §3.",
+      "definitions": "This set is the union of the sets on which the two initial layers equal 1. Finiteness of the union is equivalent to finiteness of each set.",
+      "dependencies": "Set.Finite and Set.finite_union.",
+      "hypotheses": "Both initial layers are zero outside a finite set.",
+      "nonvacuity": "The all-zero pair has empty union of supports and least period three, as checked in the fixed upstream.",
+      "quantifiers": "The condition is on the existentially quantified initial pair.",
+      "scope_and_credit": "The paper’s finite initial configuration condition applies before iteration. Equation (1) gives a full-line map at every later time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Step zero is the identity. A return at any of steps 1 through 17 disqualifies a witness, so a pair of least period 3 or 6 cannot witness the proposition.",
+      "clause": "least-positive-return-eighteen",
+      "conclusion": "The positive proposition asks for a joint return at exactly the least positive time 18.",
+      "definitions": "step^[p] is the p-fold iterate. The predicate realizesLeastPeriod also requires p > 0.",
+      "dependencies": "Mathlib function iteration. The frozen target is definitionally equal to the pinned RealizesLeastPeriod 18.",
+      "hypotheses": "The state uses the integer-line Rule 115 update and satisfies the finite initial support condition.",
+      "nonvacuity": "An 18-step return by itself occurs for the all-zero pair, whose least period is 3. The minimum condition expresses the remaining question.",
+      "quantifiers": "There is one finite initial pair. For that same pair, every natural q with 0 < q < 18 is required to give a different full state.",
+      "scope_and_credit": "Formenti and Kamilya identify this finite-state gap in §7. The later TrureTuring nine-to-three theorem addresses nine-step returns. Zijian Zeng’s abstract gives an odd-parameter formula for the specified alternating-word family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9872b3c458d1f8563f8c21a9caaa6fde3daae4b0dd5bb6b4fb720164d3a787e",
+  "repository": "lean4human/L4H-20261208-120353-495F-FormentiKamilyaRESOCA115LeastPeriod18",
+  "reviewer_operation": "site-review-CUW-caUM6pvKVstPZhBaIUFQPo4AWT5jL6GFC7bpU0U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author-version PDF and HTML give the integer-line state, finite support and update in §2.1, the eight Rule 115 bits in Table 1, the realized least period definition in §3 and the period-18 gap in §7. The English and Chinese statements express the same conditions. The managed manuscript and both frozen Lean copies match the original publication request and digest. The same-paper public and administrator records were checked, and the accepted Question 1 and Question 2 Lean adapters prove their separate refutations at period 9.",
+  "source_digest": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279",
+  "target_id": "proposition"
+}
