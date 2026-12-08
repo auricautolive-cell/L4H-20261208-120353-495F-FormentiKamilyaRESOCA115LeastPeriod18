@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120353-495F-FormentiKamilyaRESOCA115LeastPeriod18",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an ordered pair $s=(b,c)$ of initial layers on the full integer line with finite union of supports such that $T^{18}(s)=s$ and $T^q(s)\\ne s$ for every $q\\in\\mathbb{N}$ with $0<q<18$? Here $T$ is the two-layer update below and equality refers to both layers at every site.",
+          "title": "Does reversible elementary second-order cellular automaton 115 have a finite initial state of least period 18?",
+          "value": "This determines whether 18 occurs among the least periods of finite initial pairs and addresses the specific gap left by the paper’s merge construction."
+        },
+        "zh": {
+          "statement": "在整条整数直线上，是否存在支集并有限的有序初始两层 $s=(b,c)$，使 $T^{18}(s)=s$，且对每个满足 $0<q<18$ 的 $q\\in\\mathbb{N}$ 都有 $T^q(s)\\ne s$？其中 $T$ 是下述两层更新，等式要求两层在每个格点均与初态相同。",
+          "title": "可逆初等二阶元胞自动机 115 是否存在最小周期为 18 的有限初态？",
+          "value": "这道题判定 18 是否属于有限初始两层能实现的最小周期，回答论文合并构造留下的具体缺口。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Enrico Formenti",
+          "Supreeti Kamilya"
+        ],
+        "locator": "arXiv:2606.13159v1, §7, “Conclusions and perspectives”, printed p. 102 (PDF p. 8), paragraph beginning “This observation prevents the use of the merge construction to fill the gap at period 18.” Definitions in §2.1, equation (1), Table 1 and §3.",
+        "path": "README.md",
+        "prior_credit": "Formenti and Kamilya prove finite-initial-state periodicity and divisibility of least periods by three (Theorem 1 and Lemma 1), and give least-common-multiple closure (Propositions 1 and 3). The TrureTuring theorem returns_three_of_returns_nine shows that every nine-step return of a finite initial pair is a three-step return. Zijian Zeng’s abstract gives the odd-parameter period formula for the family in Conjecture 2. The existence of a least-period-18 finite initial pair is the separate question posed in §7.",
+        "revision": "6bab01834b90f13023a7b9ca35d44d72d6f61663",
+        "sha256": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279"
+      },
+      "state": "preparing",
+      "target_digest": "3bbeefaa16f6be7bb8bc0676f7bd7526c73b8bf5332e0934583c960b235dcf32"
+    }
+  }
 }
