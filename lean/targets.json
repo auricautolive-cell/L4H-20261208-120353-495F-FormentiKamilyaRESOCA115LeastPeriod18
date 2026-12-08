@@ -24,6 +24,30 @@
           "value": "这道题判定 18 是否属于有限初始两层能实现的最小周期，回答论文合并构造留下的具体缺口。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero initial support is allowed. Finiteness is tested initially. Step zero is excluded when checking smaller positive returns.",
+        "correspondence": {
+          "conclusion": "At least one such pair has least positive return time 18 as a full ordered pair.",
+          "correspondence": "The frozen declaration expresses the exact existential statement using function iteration and a universal exclusion of each smaller positive return.",
+          "definitions": "Equation (1) and Table 1 give the Boolean update on the ordered past and current layers indexed by all integers.",
+          "hypotheses": "Both initial layers have finite support, equivalently their initial union of supports is finite.",
+          "reviewer": "site-review-CUW-caUM6pvKVstPZhBaIUFQPo4AWT5jL6GFC7bpU0U",
+          "scope": "The specific period mentioned in §7 has its own target. The two §3 disproofs use period 9. The twin, density and alternating-word questions have distinct quantifiers or state families.",
+          "source_statement": "The finite-state period-18 gap in §7 of arXiv:2606.13159v1, using the definition of realized periods in §3."
+        },
+        "dependencies": "Lean 4.35.0 and fixed Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The frozen target and the fixed upstream Rule 115 modules compiled independently.",
+        "domains": "Both layers are ℤ → Bool, the initial state occupies their ordered product, and the return times are natural numbers.",
+        "evidence": {
+          "audit_sha256": "5796088f79c7818ce7d6b23a3167292e5792830d9db760db8247075f9065dd54",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9872b3c458d1f8563f8c21a9caaa6fde3daae4b0dd5bb6b4fb720164d3a787e"
+        },
+        "nonvacuity": "The zero pair has exact period 3 and therefore returns at step 18. The target’s minimality condition excludes that return.",
+        "preparer": "site-publication-6bab01834b90f13023a7b9ca35d44d72d6f61663",
+        "reviewer": "site-review-CUW-caUM6pvKVstPZhBaIUFQPo4AWT5jL6GFC7bpU0U",
+        "source_sha256": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279",
+        "target_digest": "3bbeefaa16f6be7bb8bc0676f7bd7526c73b8bf5332e0934583c960b235dcf32"
+      },
       "source": {
         "authors": [
           "Enrico Formenti",
@@ -35,7 +59,7 @@
         "revision": "6bab01834b90f13023a7b9ca35d44d72d6f61663",
         "sha256": "d7ae279c1a30d7c1e9d37307cf70505b5c27bd40878716f906aaba9e0462f279"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3bbeefaa16f6be7bb8bc0676f7bd7526c73b8bf5332e0934583c960b235dcf32"
     }
   }
